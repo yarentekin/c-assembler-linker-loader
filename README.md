@@ -25,7 +25,6 @@ Requirements:
 To build all binaries, run:
 
 ```bash
-cd /Users/yarentekin/Desktop/c-assembler-linker-loader
 make
 ```
 
@@ -83,10 +82,7 @@ For each module name `MAIN`, `SBR1`, etc., the linker expects:
 - `outbase.exe` – linked executable image (global location counters + bytes)
 - `outbase.t` – global relocation information (`DAT` records for all modules)
 
-Internally, the linker:
-- Computes each module's length from its `.o` file.
-- Assigns base addresses and builds a global external symbol table (ESTAB) from `ENTRY` definitions.
-- Resolves external references and adjusts relocation points, tracking final relocation data in `outbase.t`.
+The linker resolves external symbols using a global ESTAB and performs relocation.
 
 ### Loader Usage
 
@@ -143,9 +139,4 @@ This creates `PROG.exe` and `PROG.t`.
 ```
 
 Enter a load point when prompted (e.g. `100`) and inspect the printed memory image.
-
-### Notes
-
-- All numeric values in object and relocation records are handled as decimal bytes (two-digit strings) as implemented in the helper routines.
-- The code and comments in `assembler.c`, `linker.c`, and `loader.c` document the internal data structures (symbol table, forward reference table, direct address table, header/relocation records, ESTAB, memory layout) in more detail.
 
