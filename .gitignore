@@ -1,0 +1,10 @@
+.DS_Store
+*.o
+*.out
+*.exe
+assembler
+linker
+loader
+bin/
+.vscode/
+.idea/
